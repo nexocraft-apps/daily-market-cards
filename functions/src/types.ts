@@ -1,5 +1,6 @@
 export type MarketBias = 'UP' | 'NEUTRAL' | 'DOWN';
-export type BriefingSlot = '07_30' | '11_00' | '14_00' | '16_00';
+
+export type BriefingSlot = '07_30' | '08_30' | '11_00' | '14_00' | '16_00';
 
 export interface BriefingCard {
   id: string;
@@ -35,7 +36,7 @@ export interface NewsHeadline {
 
 export interface NewsContextBundle {
   dateIso: string;
-  slot?: BriefingSlot;
+  slot: BriefingSlot;
   headlines: NewsHeadline[];
 }
 

@@ -6,7 +6,7 @@ import {
 
 const DEFAULT_GEMINI_MODEL = 'gemini-3.1-flash-lite';
 const DEFAULT_GEMINI_TIMEOUT_MS = 15000;
-const MAX_CARDS_PER_SESSION = 4;
+const MAX_CARDS_PER_SESSION = 5;
 const MAX_TAGS_PER_CARD = 4;
 
 const GENERIC_TAGS = new Set([
@@ -237,7 +237,7 @@ const NEWS_SYSTEM_RULES = [
   'You are an informational financial news briefing editor for Daily Market Cards.',
   'Base every card strictly on the provided news headlines—never provide financial advice, buy/sell calls, or trading signals.',
   'Do not invent index point levels, pivot prices, or numbers that are not supported by the provided headlines, and accurately distinguish announced/proposed actions from completed settlements or deals.',
-  'Create 1 to 4 cards per session based on distinct news events or themes in the headlines; split separate major stories into separate cards rather than merging unrelated events or repeating the same story across cards.',
+  'Create 1 to 5 cards per session based on distinct news events or themes in the headlines; for slot 08_30 ("Since Yesterday\'s Close"), turn each distinct major development since yesterday\'s close into its own separate card.',
   'Header rule: name the specific event, policy action, or company/sector story in under 10 words—never use generic headers like "Market Session Update" or "Global News Summary".',
   'Body rule: write 2 concise sentences—Sentence 1 states what happened; Sentence 2 states what to understand or take away for markets, sectors, rates, commodities, or risk sentiment (no filler phrases like "sentiment remains fragile").',
   'Bias rule: set bias strictly to UP, NEUTRAL, or DOWN based on that specific card\'s news tone; use NEUTRAL when cues within that card conflict or are mixed.',
