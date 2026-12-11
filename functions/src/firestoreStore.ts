@@ -6,8 +6,9 @@ import {
   MetaVersionsDoc,
 } from './types';
 
-const SLOT_LABELS: Record<BriefingSlot, string> = {
+export const SLOT_LABELS: Record<BriefingSlot, string> = {
   '07_30': '7:30 AM Pre-Market',
+  '08_30': "8:30 AM Since Yesterday's Close",
   '11_00': '11:00 AM Morning',
   '14_00': '2:00 PM Mid-Session',
   '16_00': '4:00 PM Post-Close',
@@ -56,6 +57,7 @@ export async function ensureDailyFeedDoc(
       cardsVersion: 0,
       sessions: {
         '07_30': { label: SLOT_LABELS['07_30'], updatedAt: null, cards: [] },
+        '08_30': { label: SLOT_LABELS['08_30'], updatedAt: null, cards: [] },
         '11_00': { label: SLOT_LABELS['11_00'], updatedAt: null, cards: [] },
         '14_00': { label: SLOT_LABELS['14_00'], updatedAt: null, cards: [] },
         '16_00': { label: SLOT_LABELS['16_00'], updatedAt: null, cards: [] },

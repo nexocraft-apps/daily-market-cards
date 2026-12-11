@@ -16,6 +16,14 @@ const db = getFirestore();
 const geminiApiKey = defineSecret('GEMINI_API_KEY');
 const FUNCTION_SECRETS = [geminiApiKey];
 
+const VALID_SLOTS: BriefingSlot[] = [
+  '07_30',
+  '08_30',
+  '11_00',
+  '14_00',
+  '16_00',
+];
+
 const NSE_HOLIDAYS_IST = new Set<string>([
   // 2026 NSE Trading Holidays (YYYY-MM-DD)
   '2026-01-15', // Municipal Corporation Election - Maharashtra
@@ -69,7 +77,7 @@ async function runBriefingSlot(slot: BriefingSlot): Promise<void> {
     header: item.header,
     body: item.body,
     bias: item.bias,
-    tags: item.tags && item.tags.length > 0 ? item.tags : [slot],
+    tags: item.tags && item.tags.length > 0 ? item.tags : [`Slot-${slot}`],
   }));
 
   await writeSessionCardsAndBumpVersion(db, dateIso, slot, cards);
@@ -81,7 +89,7 @@ async function runBriefingSlot(slot: BriefingSlot): Promise<void> {
   });
 }
 
-// 4 Scheduled Briefings (Asia/Kolkata)
+// 5 Scheduled Briefings (Asia/Kolkata)
 export const briefing0730 = onSchedule(
   {
     schedule: '30 7 * * 1-5',
@@ -90,6 +98,17 @@ export const briefing0730 = onSchedule(
   },
   async () => {
     await runBriefingSlot('07_30');
+  }
+);
+
+export const briefing0830 = onSchedule(
+  {
+    schedule: '30 8 * * 1-5',
+    timeZone: 'Asia/Kolkata',
+    secrets: FUNCTION_SECRETS,
+  },
+  async () => {
+    await runBriefingSlot('08_30');
   }
 );
 
@@ -133,8 +152,7 @@ export const testRunPipeline = onRequest(
     const slotParam = String(req.query.slot || '07_30') as BriefingSlot;
 
     try {
-      const validSlots: BriefingSlot[] = ['07_30', '11_00', '14_00', '16_00'];
-      const slot = validSlots.includes(slotParam) ? slotParam : '07_30';
+      const slot = VALID_SLOTS.includes(slotParam) ? slotParam : '07_30';
       await runBriefingSlot(slot);
       res.status(200).json({ ok: true, mode: 'briefing', slot });
     } catch (err) {

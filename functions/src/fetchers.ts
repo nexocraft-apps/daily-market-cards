@@ -20,6 +20,8 @@ const GROUNDED_NEWS_SYSTEM_INSTRUCTION = [
 const SLOT_FOCUS_GUIDANCE: Record<BriefingSlot, string> = {
   '07_30':
     'Prioritize overnight US/global market moves, central bank or inflation updates, geopolitical or energy developments, and early global cues heading into the day.',
+  '08_30':
+    "Prioritize major global and Indian market developments since yesterday's market close (~3:30–4:00 PM IST) through 8:30 AM IST—covering overnight US trading, after-hours corporate or regulatory announcements, and early-morning catalysts that can affect today's session.",
   '11_00':
     'Prioritize morning session developments, Asian market news, domestic policy/regulatory updates, and major corporate or sector announcements.',
   '14_00':
@@ -119,7 +121,7 @@ export async function fetchGlobalMarketHeadlines(
 
   try {
     const prompt = [
-      `Find up to ${limit} distinct, major global financial, macroeconomic, geopolitical, and Indian market news headlines from the last 24 hours for the ${slot} IST briefing slot.`,
+      `Find up to ${limit} distinct, major global financial, macroeconomic, geopolitical, and Indian market news headlines relevant to the ${slot} IST briefing slot.`,
       SLOT_FOCUS_GUIDANCE[slot],
       'Avoid duplicate or near-identical headlines covering the exact same item.',
       'Return strictly valid JSON matching this structure:',
