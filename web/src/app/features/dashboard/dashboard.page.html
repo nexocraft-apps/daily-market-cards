@@ -1,0 +1,30 @@
+<div class="dashboard-shell">
+  <header class="page-header">
+    <div>
+      <h1>Daily Market Cards</h1>
+      <p class="subtitle">
+        Informational Indian equity market cues, intraday levels &amp; session briefings
+      </p>
+    </div>
+  </header>
+
+  <app-sync-status-bar
+    [lastSyncedAt]="sync.lastSyncedAt()"
+    [isPollingActive]="sync.isPollingActive()"
+    [isSyncing]="sync.isSyncing()"
+    [isMockMode]="isMockMode"
+    (refreshClicked)="onRefresh()"
+  />
+
+  @if (sync.errorMessage(); as error) {
+    <div class="error-banner" role="alert">
+      {{ error }}
+    </div>
+  }
+
+  <main class="dashboard-main">
+    <app-market-levels-strip [levels]="sync.marketLevels()" />
+    <app-flash-cards-section [flashCards]="sync.dailyFeed()?.flashCards ?? []" />
+    <app-session-briefings [dailyFeed]="sync.dailyFeed()" />
+  </main>
+</div>

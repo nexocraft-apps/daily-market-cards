@@ -1,0 +1,54 @@
+<section class="briefings-section" aria-label="Session Briefings">
+  <div class="section-header">
+    <h2>Session Briefings</h2>
+    @if (dailyFeed(); as feed) {
+      <span class="feed-meta">
+        {{ feed.date }} · Cards v{{ feed.cardsVersion }}
+      </span>
+    }
+  </div>
+
+  <div class="slots-grid">
+    @for (session of orderedSessions(); track session.slot) {
+      <section class="slot-panel">
+        <header class="slot-header">
+          <h3>{{ session.data.label }}</h3>
+          @if (session.data.updatedAt) {
+            <span class="slot-time">
+              {{ session.data.updatedAt | date: 'shortTime' : 'Asia/Kolkata' }} IST
+            </span>
+          } @else {
+            <span class="slot-upcoming">Upcoming</span>
+          }
+        </header>
+
+        @if (session.data.cards.length > 0) {
+          <div class="cards-stack">
+            @for (card of session.data.cards; track card.id) {
+              <article class="briefing-card">
+                <div class="card-top">
+                  <h4 class="card-title">{{ card.header }}</h4>
+                  <app-bias-badge [bias]="card.bias" />
+                </div>
+
+                <p class="card-body">{{ card.body }}</p>
+
+                @if (card.tags.length > 0) {
+                  <div class="tags-row">
+                    @for (tag of card.tags; track tag) {
+                      <span class="tag-chip">{{ tag }}</span>
+                    }
+                  </div>
+                }
+              </article>
+            }
+          </div>
+        } @else {
+          <div class="slot-empty">
+            Briefing cards for {{ session.data.label }} are not published yet.
+          </div>
+        }
+      </section>
+    }
+  </div>
+</section>

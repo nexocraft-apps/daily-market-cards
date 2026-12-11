@@ -1,0 +1,70 @@
+<section class="levels-strip" aria-label="Key Market Levels">
+  @if (cards().length > 0) {
+    <div class="strip-grid">
+      @for (card of cards(); track card.key) {
+        <article class="level-card">
+          <header class="card-header">
+            <div>
+              <h2 class="index-name">{{ card.label }}</h2>
+              <span class="prev-5m">
+                Prev 5m: {{ card.snapshot.prev5mPrice | number: '1.2-2' }}
+              </span>
+            </div>
+
+            <div class="price-block">
+              <span class="last-price">
+                {{ card.snapshot.lastPrice | number: '1.2-2' }}
+              </span>
+              <span
+                class="change-pill"
+                [class.positive]="card.snapshot.changePts > 0"
+                [class.negative]="card.snapshot.changePts < 0"
+              >
+                {{ card.snapshot.changePts >= 0 ? '+' : '' }}{{ card.snapshot.changePts | number: '1.2-2' }}
+                ({{ card.snapshot.changePct >= 0 ? '+' : '' }}{{ card.snapshot.changePct | number: '1.2-2' }}%)
+              </span>
+            </div>
+          </header>
+
+          @if (card.snapshot.levels; as lvl) {
+            <dl class="levels-grid">
+              <div class="level-item">
+                <dt>Pivot</dt>
+                <dd>{{ lvl.pivot | number: '1.2-2' }}</dd>
+              </div>
+              <div class="level-item">
+                <dt>Immediate R1</dt>
+                <dd class="res">{{ lvl.immediateR1 | number: '1.2-2' }}</dd>
+              </div>
+              <div class="level-item">
+                <dt>Immediate S1</dt>
+                <dd class="sup">{{ lvl.immediateS1 | number: '1.2-2' }}</dd>
+              </div>
+              <div class="level-item">
+                <dt>R2 / S2</dt>
+                <dd>
+                  {{ lvl.r2 | number: '1.0-0' }} / {{ lvl.s2 | number: '1.0-0' }}
+                </dd>
+              </div>
+              <div class="level-item wide">
+                <dt>Long-Term S / R</dt>
+                <dd>
+                  {{ lvl.longTermSupport | number: '1.0-0' }} –
+                  {{ lvl.longTermResistance | number: '1.0-0' }}
+                </dd>
+              </div>
+            </dl>
+          } @else {
+            <p class="vix-note">
+              Volatility gauge — monitored every 5m during IST market hours.
+            </p>
+          }
+        </article>
+      }
+    </div>
+  } @else {
+    <div class="empty-strip">
+      Market levels are not available yet. Click Refresh to fetch current levels.
+    </div>
+  }
+</section>

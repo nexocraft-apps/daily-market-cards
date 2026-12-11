@@ -1,0 +1,31 @@
+<section class="flash-section" aria-label="Intraday Flash Alerts">
+  <div class="section-header">
+    <h2>Intraday Flash Alerts</h2>
+    <span class="count-pill">{{ flashCards().length }}</span>
+  </div>
+
+  @if (flashCards().length > 0) {
+    <div class="flash-grid">
+      @for (card of flashCards(); track card.id) {
+        <article class="flash-card">
+          <div class="flash-top">
+            <div class="flash-meta">
+              <span class="symbol-tag">{{ formatSymbol(card.triggerSymbol) }}</span>
+              <span class="triggered-at">
+                {{ card.triggeredAt | date: 'shortTime' : 'Asia/Kolkata' }} IST
+              </span>
+            </div>
+            <app-bias-badge [bias]="card.bias" />
+          </div>
+
+          <h3 class="flash-header">{{ card.header }}</h3>
+          <p class="flash-body">{{ card.body }}</p>
+        </article>
+      }
+    </div>
+  } @else {
+    <div class="empty-flash">
+      No intraday 5-minute spike alerts triggered for this session yet.
+    </div>
+  }
+</section>

@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+functions/node_modules/
+web/node_modules/
+
+# Build outputs
+lib/
+functions/lib/
+dist/
+web/dist/
+
+# Environment files
+.env*
+!.env.example
+
+# Firebase
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+firestore-debug.log
+ui-debug.log
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
